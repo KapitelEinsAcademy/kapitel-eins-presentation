@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bewertung der Präsentation – Kapitel Eins</title>
+  <style>
+    :root {
+      --primary-color: #ea580c;
+      --secondary-color: #c2410c;
+      --navy-color: #001f54;
+      --bg-gradient: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      padding: 24px 14px;
+      color: #0f172a;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 45px rgba(0, 31, 84, 0.25);
+      overflow: hidden;
+    }
+
+    .header {
+      background: var(--navy-color);
+      color: #ffffff;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      height: 58px;
+      width: auto;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: #fdba74;
+    }
+
+    .form-body {
+      padding: 24px 26px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: var(--navy-color);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .criteria-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    .criteria-table th,
+    .criteria-table td {
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .criteria-table th {
+      background: var(--navy-color);
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    .criteria-table th.crit-col,
+    .criteria-table td.crit-col {
+      text-align: left;
+      font-weight: 600;
+      color: var(--navy-color);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    input[type="radio"]:checked + .score-pill {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--navy-color);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: var(--navy-color);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary-color);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--secondary-color);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
+      display: none;
+    }
+
+    .result-box.error {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .pdf-link {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: var(--navy-color);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <img src="logo.jpg" alt="Kapitel Eins Logo" />
+        <div>
+          <h1>Bewertung der Präsentation</h1>
+          <p>Kapitel Eins Sprachakademie</p>
+        </div>
+      </div>
+    </div>
+
+    <form id="presentationForm" class="form-body">
+      <div class="grid-2">
+        <div>
+          <label for="studentName">Name *</label>
+          <input type="text" id="studentName" name="studentName" required placeholder="Vor- und Nachname" />
+        </div>
+        <div>
+          <label for="studentEmail">E-Mail (für Feedback & PDF) *</label>
+          <input type="email" id="studentEmail" name="studentEmail" required placeholder="student@example.com" />
+        </div>
+        <div>
+          <label for="datum">Datum *</label>
+          <input type="date" id="datum" name="datum" required />
+        </div>
+        <div>
+          <label for="instructor">Dozent/in</label>
+          <input type="text" id="instructor" name="instructor" placeholder="Name der Lehrkraft" />
+        </div>
+      </div>
+
+      <table class="criteria-table">
+        <thead>
+          <tr>
+            <th class="crit-col">Kriterium</th>
+            <th>5</th>
+            <th>4</th>
+            <th>3</th>
+            <th>2</th>
+            <th>1</th>
+          </tr>
+        </thead>
+        <tbody id="criteriaBody"></tbody>
+      </table>
+
+      <div class="total-bar">
+        <span>Gesamtpunktzahl</span>
+        <span id="totalDisplay">0 / 35 (0%)</span>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label for="comments">Kommentare / Feedback</label>
+        <textarea id="comments" name="comments" rows="5" placeholder="Feedback zur Präsentation schreiben..."></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit-btn">Bewertung senden & PDF erstellen</button>
+
+      <div id="resultBox" class="result-box"></div>
+    </form>
+  </div>
+
+  <script>
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzNAF9xN5uifWWZvA2b-AuSIznJ34ioc7fQvaf355onakMYYUp1J7Fz6JydcKJc3lEQhQ/exec';
+    const CRITERIA = [
+      'Vorbereitung',
+      'Struktur',
+      'Ausdrucksweise',
+      'Aussprache',
+      'Medieneinsatz',
+      'Körpersprache und Blickkontakt',
+      'Stimmführung und Lautstärke'
+    ];
+
+    document.getElementById('datum').valueAsDate = new Date();
+    const tbody = document.getElementById('criteriaBody');
+
+    CRITERIA.forEach((item, index) => {
+      const tr = document.createElement('tr');
+      const nameAttr = `crit_${index}`;
+      const tds = [5, 4, 3, 2, 1].map(val => {
+        const id = `${nameAttr}_${val}`;
+        return `
+          <td>
+            <input type="radio" id="${id}" name="${nameAttr}" value="${val}" onchange="updateTotal()" required />
+            <label for="${id}" class="score-pill">${val}</label>
+          </td>
+        `;
+      }).join('');
+
+      tr.innerHTML = `<td class="crit-col">${item}</td>${tds}`;
+      tbody.appendChild(tr);
+    });
+
+    function updateTotal() {
+      let sum = 0;
+      CRITERIA.forEach((_, index) => {
+        const selected = document.querySelector(`input[name="crit_${index}"]:checked`);
+        if (selected) sum += Number(selected.value);
+      });
+      const max = CRITERIA.length * 5;
+      const pct = Math.round((sum / max) * 100);
+      document.getElementById('totalDisplay').textContent = `${sum} / ${max} (${pct}%)`;
+    }
+
+    document.getElementById('presentationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const box = document.getElementById('resultBox');
+
+      const scores = {};
+      CRITERIA.forEach((label, index) => {
+        const selected = document.querySelector(`input[name="crit_${index}"]:checked`);
+        scores[label] = selected ? Number(selected.value) : 0;
+      });
+
+      const payload = {
+        studentName: document.getElementById('studentName').value.trim(),
+        studentEmail: document.getElementById('studentEmail').value.trim(),
+        datum: document.getElementById('datum').value,
+        instructor: document.getElementById('instructor').value.trim(),
+        scores,
+        comments: document.getElementById('comments').value.trim()
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Wird gesendet...';
+      box.style.display = 'none';
+      box.classList.remove('error');
+
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (!data.success) throw new Error(data.error || 'Unbekannter Fehler');
+
+        box.innerHTML = `
+          <div><strong>Erfolgreich gespeichert!</strong> Gesamtpunktzahl: ${data.total} / 35 (${data.percentage}%).</div>
+          <div>${data.emailSent ? 'E-Mail mit Feedback und PDF wurde an den Studenten gesendet.' : ''}</div>
+          ${data.pdfUrl ? `<a class="pdf-link" href="${data.pdfUrl}" target="_blank" rel="noopener">PDF-Bericht öffnen / drucken</a>` : ''}
+        `;
+        box.style.display = 'block';
+        e.target.reset();
+        document.getElementById('datum').valueAsDate = new Date();
+        updateTotal();
+      } catch (err) {
+        box.classList.add('error');
+        box.innerHTML = `<strong>Fehler beim Senden:</strong> ${err.message}`;
+        box.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Bewertung senden & PDF erstellen';
+      }
+    });
+  </script>
+</body>
+</html>
