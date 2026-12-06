@@ -301,6 +301,61 @@
       color: var(--navy-color);
     }
 
+    /* أزرار اختصارات الفيدباك */
+    .shortcuts-bar {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .shortcuts-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy-color);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .shortcut-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .shortcut-chip {
+      background: #ffffff;
+      color: var(--navy-color);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .shortcut-chip:hover {
+      background: #fff7ed;
+      border-color: var(--primary-color);
+      color: var(--secondary-color);
+    }
+
+    .clear-chip {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .clear-chip:hover {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #7f1d1d;
+    }
+
     .submit-btn {
       width: 100%;
       padding: 13px;
@@ -427,6 +482,17 @@
       'Stimmführung und Lautstärke'
     ];
 
+    // اختصارات الفيدباك: عدّل أو أضف الجمل اللي تناسبك هنا
+    const FEEDBACK_SHORTCUTS = [
+      { label: '+ Gute Vorbereitung', text: 'Sehr gute Vorbereitung und sicheres Auftreten.' },
+      { label: '+ Klare Struktur', text: 'Die Präsentation war logisch und klar strukturiert.' },
+      { label: '+ Blickkontakt & Körpersprache', text: 'Guter Blickkontakt zum Publikum und offene Körpersprache.' },
+      { label: '+ Deutliche Aussprache', text: 'Klare Aussprache und passende Lautstärke.' },
+      { label: '+ Aussprache üben', text: 'Bitte weiter an der Aussprache und Betonung arbeiten.' },
+      { label: '+ Weniger Text auf Folien', text: 'Auf den Folien bitte weniger Text und mehr Stichpunkte verwenden.' },
+      { label: '+ Freier sprechen', text: 'Versuche, noch freier zu sprechen statt vom Text abzulesen.' }
+    ];
+
     let selectedMode = 'single';
     document.getElementById('datum').valueAsDate = new Date();
 
@@ -450,6 +516,27 @@
       document.getElementById('selectorPage').style.display = 'block';
     }
 
+    function appendShortcut(studentIdx, phrase) {
+      const textarea = document.getElementById(`comments_${studentIdx}`);
+      if (!textarea) return;
+
+      const current = textarea.value;
+      if (!current.trim()) {
+        textarea.value = phrase;
+      } else {
+        const endsWithSpaceOrNewline = /[\s\n]$/.test(current);
+        textarea.value = current + (endsWithSpaceOrNewline ? '' : ' ') + phrase;
+      }
+      textarea.focus();
+    }
+
+    function clearComments(studentIdx) {
+      const textarea = document.getElementById(`comments_${studentIdx}`);
+      if (!textarea) return;
+      textarea.value = '';
+      textarea.focus();
+    }
+
     function buildStudentBlock(idx, isPair) {
       const heading = isPair ? `Student ${idx + 1}` : 'Bewertungsblatt';
       const rowsHtml = CRITERIA.map((item, cIdx) => {
@@ -466,6 +553,12 @@
 
         return `<tr><td class="crit-col">${item}</td>${tds}</tr>`;
       }).join('');
+
+      const chipsHtml = FEEDBACK_SHORTCUTS.map((sc, sIdx) => `
+        <button type="button" class="shortcut-chip" data-sc-idx="${sIdx}" onclick="onShortcutClick(${idx}, ${sIdx})">
+          ${sc.label}
+        </button>
+      `).join('');
 
       return `
         <div class="student-box">
@@ -506,10 +599,26 @@
 
           <div>
             <label for="comments_${idx}">Kommentare / Feedback</label>
-            <textarea id="comments_${idx}" rows="4" placeholder="Feedback zur Präsentation schreiben..."></textarea>
+            <textarea id="comments_${idx}" rows="4" placeholder="Feedback zur Präsentation schreiben oder Textbausteine unten wählen..."></textarea>
+
+            <div class="shortcuts-bar">
+              <div class="shortcuts-label">
+                <span>Textbausteine / Schnell-Feedback</span>
+                <button type="button" class="shortcut-chip clear-chip" onclick="clearComments(${idx})">Löschen</button>
+              </div>
+              <div class="shortcut-chips">
+                ${chipsHtml}
+              </div>
+            </div>
           </div>
         </div>
       `;
+    }
+
+    function onShortcutClick(studentIdx, shortcutIdx) {
+      const item = FEEDBACK_SHORTCUTS[shortcutIdx];
+      if (!item) return;
+      appendShortcut(studentIdx, item.text);
     }
 
     function renderStudentSheets(isPair) {
