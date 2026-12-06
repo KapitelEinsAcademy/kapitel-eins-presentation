@@ -1,288 +1,321 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bewertung der Präsentation – Kapitel Eins Sprachakademie</title>
+  <title>Bewertung der Präsentation – Kapitel Eins</title>
   <style>
     :root {
-      --navy: #001f54;
-      --orange: #ea580c;
-      --orange-soft: #fff7ed;
-      --cream: #fdf8f2;
-      --white: #ffffff;
-      --border: #cbd5e1;
-      --text: #1e293b;
+      --primary-color: #ea580c;
+      --secondary-color: #c2410c;
+      --navy-color: #001f54;
+      --bg-gradient: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 20px 14px 40px;
-      font-family: Arial, sans-serif;
-      background-color: var(--cream);
-      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      padding: 24px 14px;
+      color: #0f172a;
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 820px;
       margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 45px rgba(0, 31, 84, 0.25);
+      overflow: hidden;
+      transition: max-width 0.2s ease;
     }
 
-    .header-card {
-      background: var(--white);
-      border: 2px solid var(--navy);
-      border-top: 5px solid var(--orange);
-      border-radius: 10px;
-      padding: 18px 22px;
+    .container.wide {
+      max-width: 1220px;
+    }
+
+    .header {
+      background: var(--navy-color);
+      color: #ffffff;
+      padding: 22px 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
     }
 
-    .brand-left {
+    .brand {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .brand-left img {
-      width: 62px;
-      height: 62px;
-      object-fit: contain;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px;
+    .brand img {
+      height: 58px;
+      width: auto;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 10px;
     }
 
-    .brand-title h1 {
+    .brand h1 {
       margin: 0;
-      font-size: 22px;
-      color: var(--navy);
+      font-size: 20px;
+      letter-spacing: 0.3px;
     }
 
-    .brand-title p {
-      margin: 4px 0 0;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--orange);
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: #fdba74;
     }
 
-    .mode-box {
-      background: var(--white);
-      border: 2px solid var(--navy);
-      border-radius: 10px;
-      padding: 18px 22px;
-      margin-bottom: 18px;
-    }
-
-    .mode-question {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 0 0 12px;
-      text-align: right;
-      direction: rtl;
-    }
-
-    .mode-buttons {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .mode-btn {
-      padding: 14px 16px;
+    .back-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
       border-radius: 8px;
-      border: 2px solid var(--navy);
-      background: var(--cream);
-      color: var(--navy);
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--navy);
-      color: var(--white);
-      border-color: var(--navy);
-      box-shadow: 0 0 0 2px var(--orange);
-    }
-
-    .common-meta {
-      background: var(--white);
-      border: 1.5px solid var(--navy);
-      border-radius: 10px;
-      padding: 16px 20px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-group label {
       font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* صفحة الاختيار الخارجية */
+    .selector-page {
+      padding: 36px 26px;
+      text-align: center;
+    }
+
+    .selector-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: var(--navy-color);
       font-weight: 700;
-      color: var(--navy);
     }
 
-    .field-group input,
-    .field-group textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1.5px solid var(--border);
-      border-radius: 6px;
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      color: var(--text);
-      background: var(--white);
+    .selector-sub {
+      margin: 0 0 28px;
+      font-size: 15px;
+      color: #475569;
     }
 
-    .field-group input:focus,
-    .field-group textarea:focus {
-      outline: none;
-      border-color: var(--orange);
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 680px;
+      margin: 0 auto;
     }
 
-    .sheets-grid {
+    .choice-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 26px 20px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .choice-card:hover {
+      border-color: var(--primary-color);
+      background: #fff7ed;
+      transform: translateY(-2px);
+    }
+
+    .choice-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy-color);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .choice-card:hover .choice-num {
+      background: var(--primary-color);
+    }
+
+    .choice-card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--navy-color);
+    }
+
+    .choice-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    /* صفحة التقييم */
+    .form-body {
+      padding: 24px 26px;
+      display: none;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .sheets-wrapper {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 22px;
+      margin-bottom: 22px;
     }
 
-    .sheets-grid.two-sheets {
+    .sheets-wrapper.two-cols {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
     }
 
-    .student-sheet {
-      background: var(--white);
-      border: 2.5px solid var(--navy);
-      border-radius: 10px;
+    .student-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
       padding: 18px;
-      background-color: var(--cream);
+      background: #ffffff;
     }
 
-    .sheet-banner {
-      background: var(--navy);
-      color: var(--white);
-      padding: 10px 14px;
-      border-radius: 7px;
-      border-left: 5px solid var(--orange);
-      font-size: 15px;
+    .student-box-header {
+      background: var(--navy-color);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 8px;
       font-weight: 700;
-      margin-bottom: 14px;
+      font-size: 15px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .student-info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
+    label {
+      display: block;
+      font-weight: 600;
+      color: var(--navy-color);
+      margin-bottom: 6px;
+      font-size: 14px;
     }
 
-    .scores-table-wrap {
-      overflow-x: auto;
-      margin-bottom: 14px;
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
     }
 
-    table.eval-table {
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+
+    .criteria-table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--white);
-      border: 2px solid var(--navy);
+      margin-bottom: 18px;
     }
 
-    table.eval-table th {
-      background: var(--navy);
-      color: var(--white);
+    .criteria-table th,
+    .criteria-table td {
+      border: 1px solid #e2e8f0;
       padding: 9px 6px;
-      font-size: 13.5px;
-      border: 1px solid var(--navy);
       text-align: center;
     }
 
-    table.eval-table th.crit-col {
+    .criteria-table th {
+      background: var(--navy-color);
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    .criteria-table th.crit-col {
       text-align: left;
-      padding-left: 10px;
+      color: #ffffff;
     }
 
-    table.eval-table td {
-      padding: 7px 6px;
-      border: 1px solid var(--border);
-      font-size: 13px;
-      vertical-align: middle;
+    .criteria-table td.crit-col {
+      text-align: left;
+      font-weight: 600;
+      color: var(--navy-color);
+      font-size: 13.5px;
     }
 
-    table.eval-table td.crit-name {
-      font-weight: 700;
-      color: var(--navy);
-      background: var(--white);
-    }
-
-    table.eval-table td.score-cell {
-      text-align: center;
-      width: 42px;
-      padding: 4px;
-    }
-
-    .score-radio {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--orange);
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
       cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      font-weight: 700;
+      font-size: 13.5px;
+      transition: all 0.15s ease;
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    input[type="radio"]:checked + .score-pill {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #ffffff;
     }
 
     .total-bar {
-      background: var(--white);
-      border: 1.5px solid var(--navy);
-      border-left: 5px solid var(--orange);
-      border-radius: 7px;
-      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--navy-color);
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
       font-weight: 700;
-      font-size: 14.5px;
-      color: var(--navy);
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .comments-box textarea {
-      min-height: 105px;
-      resize: vertical;
-      background: var(--white);
-    }
-
-    .submit-section {
-      margin-top: 22px;
-      text-align: center;
+      color: var(--navy-color);
     }
 
     .submit-btn {
-      background: var(--orange);
-      color: var(--white);
+      width: 100%;
+      padding: 13px;
       border: none;
-      border-radius: 8px;
-      padding: 13px 32px;
+      border-radius: 10px;
+      background: var(--primary-color);
+      color: #ffffff;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--secondary-color);
     }
 
     .submit-btn:disabled {
@@ -290,95 +323,100 @@
       cursor: not-allowed;
     }
 
-    .status-box {
-      margin-top: 16px;
-      padding: 14px 18px;
-      border-radius: 8px;
+    .result-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #14532d;
       display: none;
-      text-align: right;
-      direction: rtl;
-      font-size: 14.5px;
-      line-height: 1.6;
     }
 
-    .status-box.success {
-      display: block;
-      background: #ecfdf5;
-      border: 1.5px solid #10b981;
-      color: #065f46;
-    }
-
-    .status-box.error {
-      display: block;
+    .result-box.error {
       background: #fef2f2;
-      border: 1.5px solid #ef4444;
-      color: #991b1b;
+      border-color: #fca5a5;
+      color: #7f1d1d;
     }
 
-    @media (max-width: 900px) {
-      .sheets-grid.two-sheets {
-        grid-template-columns: 1fr;
-      }
-      .mode-buttons,
-      .common-meta,
-      .student-info-grid {
+    .pdf-link {
+      display: inline-block;
+      margin-top: 10px;
+      margin-right: 10px;
+      padding: 8px 14px;
+      background: var(--navy-color);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .sheets-wrapper.two-cols {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header-card">
-      <div class="brand-left">
-        <img
-          src="https://raw.githubusercontent.com/kapiteleinsacademy/kapitel-eins-presentation/main/logo.jpg"
-          alt="Kapitel Eins Sprachakademie"
-        />
-        <div class="brand-title">
+  <div id="mainContainer" class="container">
+    <div class="header">
+      <div class="brand">
+        <img src="logo.jpg" alt="Kapitel Eins Logo" />
+        <div>
           <h1>Bewertung der Präsentation</h1>
           <p>Kapitel Eins Sprachakademie</p>
         </div>
       </div>
+      <button type="button" id="backToChoiceBtn" class="back-btn" style="display: none;" onclick="goToSelector()">
+        ← Auswahl ändern (1 / 2)
+      </button>
     </div>
 
-    <div class="mode-box">
-      <p class="mode-question">هتعمل تقييم البرزنتيشن لطالب واحد ولا طالبين مع بعض؟</p>
-      <div class="mode-buttons">
-        <button type="button" id="btnSingle" class="mode-btn active" onclick="setMode('single')">
-          طالب واحد (Einzelperson – ورقة واحدة)
-        </button>
-        <button type="button" id="btnPair" class="mode-btn" onclick="setMode('pair')">
-          طالبين مع بعض (Zwei Personen – ورقتين مستقلتين)
-        </button>
+    <!-- صفحة الاختيار الأولى -->
+    <div id="selectorPage" class="selector-page">
+      <h2 class="selector-title">Präsentationstyp auswählen</h2>
+      <p class="selector-sub">Wähle aus, ob ein Student allein oder zwei Studenten zusammen bewertet werden.</p>
+
+      <div class="choice-grid">
+        <div class="choice-card" onclick="openEvaluation('single')">
+          <div class="choice-num">1</div>
+          <h2>Einzelpräsentation</h2>
+          <p>Ein Student – ein Bewertungsblatt, eigenes Feedback & eigenes PDF.</p>
+        </div>
+
+        <div class="choice-card" onclick="openEvaluation('pair')">
+          <div class="choice-num">2</div>
+          <h2>Paarpräsentation</h2>
+          <p>Zwei Studenten – zwei Blätter nebeneinander, jeweils eigenes Feedback & eigenes PDF.</p>
+        </div>
       </div>
     </div>
 
-    <form id="evalForm">
-      <div class="common-meta">
-        <div class="field-group">
-          <label for="datum">Datum</label>
+    <!-- صفحة التقييم -->
+    <form id="presentationForm" class="form-body">
+      <div class="grid-2">
+        <div>
+          <label for="datum">Datum *</label>
           <input type="date" id="datum" name="datum" required />
         </div>
-        <div class="field-group">
+        <div>
           <label for="instructor">Dozent/in</label>
           <input type="text" id="instructor" name="instructor" placeholder="Name der Lehrkraft" />
         </div>
       </div>
 
-      <div id="sheetsContainer" class="sheets-grid"></div>
+      <div id="sheetsWrapper" class="sheets-wrapper"></div>
 
-      <div class="submit-section">
-        <button type="submit" id="submitBtn" class="submit-btn">Bewertung absenden & PDF senden</button>
-      </div>
+      <button type="submit" id="submitBtn" class="submit-btn">Bewertung senden & PDF erstellen</button>
 
-      <div id="statusBox" class="status-box"></div>
+      <div id="resultBox" class="result-box"></div>
     </form>
   </div>
 
   <script>
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzNAF9xN5uifWWZvA2b-AuSIznJ34ioc7fQvaf355onakMYYUp1J7Fz6JydcKJc3lEQhQ/exec';
-
     const CRITERIA = [
       'Vorbereitung',
       'Struktur',
@@ -389,177 +427,153 @@
       'Stimmführung und Lautstärke'
     ];
 
-    let currentMode = 'single';
-
+    let selectedMode = 'single';
     document.getElementById('datum').valueAsDate = new Date();
 
-    function setMode(mode) {
-      currentMode = mode;
-      document.getElementById('btnSingle').classList.toggle('active', mode === 'single');
-      document.getElementById('btnPair').classList.toggle('active', mode === 'pair');
-      renderSheets();
+    function openEvaluation(mode) {
+      selectedMode = mode;
+      const isPair = mode === 'pair';
+
+      document.getElementById('selectorPage').style.display = 'none';
+      document.getElementById('presentationForm').style.display = 'block';
+      document.getElementById('backToChoiceBtn').style.display = 'inline-block';
+      document.getElementById('mainContainer').classList.toggle('wide', isPair);
+      document.getElementById('resultBox').style.display = 'none';
+
+      renderStudentSheets(isPair);
     }
 
-    function buildStudentSheetHtml(studentIndex, isPair) {
-      const titleText = isPair ? `Student ${studentIndex + 1} – Bewertungsblatt` : 'Bewertungsblatt';
+    function goToSelector() {
+      document.getElementById('presentationForm').style.display = 'none';
+      document.getElementById('backToChoiceBtn').style.display = 'none';
+      document.getElementById('mainContainer').classList.remove('wide');
+      document.getElementById('selectorPage').style.display = 'block';
+    }
 
-      const rowsHtml = CRITERIA.map((crit, cIdx) => {
-        const radios = [5, 4, 3, 2, 1].map(scoreVal => {
-          const inputName = `s${studentIndex}_crit_${cIdx}`;
-          const checkedAttr = scoreVal === 3 ? 'checked' : '';
+    function buildStudentBlock(idx, isPair) {
+      const heading = isPair ? `Student ${idx + 1}` : 'Bewertungsblatt';
+      const rowsHtml = CRITERIA.map((item, cIdx) => {
+        const nameAttr = `s${idx}_crit_${cIdx}`;
+        const tds = [5, 4, 3, 2, 1].map(val => {
+          const id = `${nameAttr}_${val}`;
           return `
-            <td class="score-cell">
-              <input
-                type="radio"
-                class="score-radio"
-                name="${inputName}"
-                value="${scoreVal}"
-                ${checkedAttr}
-                onchange="recalcTotal(${studentIndex})"
-              />
+            <td>
+              <input type="radio" id="${id}" name="${nameAttr}" value="${val}" onchange="updateTotal(${idx})" required />
+              <label for="${id}" class="score-pill">${val}</label>
             </td>
           `;
         }).join('');
 
-        return `
-          <tr>
-            <td class="crit-name">${crit}</td>
-            ${radios}
-          </tr>
-        `;
+        return `<tr><td class="crit-col">${item}</td>${tds}</tr>`;
       }).join('');
 
       return `
-        <div class="student-sheet" id="sheet_${studentIndex}">
-          <div class="sheet-banner">
-            <span>${titleText}</span>
-            <span id="badge_${studentIndex}">21 / 35 (60%)</span>
+        <div class="student-box">
+          <div class="student-box-header">
+            <span>${heading}</span>
+            <span id="badge_${idx}">0 / 35 (0%)</span>
           </div>
 
-          <div class="student-info-grid">
-            <div class="field-group">
-              <label for="name_${studentIndex}">Name</label>
-              <input type="text" id="name_${studentIndex}" required placeholder="Vor- und Nachname" />
+          <div class="grid-2">
+            <div>
+              <label for="name_${idx}">Name *</label>
+              <input type="text" id="name_${idx}" required placeholder="Vor- und Nachname" />
             </div>
-            <div class="field-group">
-              <label for="email_${studentIndex}">E-Mail</label>
-              <input type="email" id="email_${studentIndex}" required placeholder="student@example.com" />
+            <div>
+              <label for="email_${idx}">E-Mail (für Feedback & PDF) *</label>
+              <input type="email" id="email_${idx}" required placeholder="student@example.com" />
             </div>
           </div>
 
-          <div class="scores-table-wrap">
-            <table class="eval-table">
-              <thead>
-                <tr>
-                  <th class="crit-col">Kriterium</th>
-                  <th>5</th>
-                  <th>4</th>
-                  <th>3</th>
-                  <th>2</th>
-                  <th>1</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHtml}
-              </tbody>
-            </table>
+          <table class="criteria-table">
+            <thead>
+              <tr>
+                <th class="crit-col">Kriterium</th>
+                <th>5</th>
+                <th>4</th>
+                <th>3</th>
+                <th>2</th>
+                <th>1</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+
+          <div class="total-bar">
+            <span>Gesamtpunktzahl</span>
+            <span id="total_${idx}">0 / 35 (0%)</span>
           </div>
 
-          <div class="total-bar" id="totalBox_${studentIndex}">
-            Gesamtpunktzahl: 21 / 35 (60%)
-          </div>
-
-          <div class="field-group comments-box">
-            <label for="comments_${studentIndex}">Kommentare / Feedback</label>
-            <textarea
-              id="comments_${studentIndex}"
-              placeholder="Feedback für diese/n Teilnehmer/in..."
-            ></textarea>
+          <div>
+            <label for="comments_${idx}">Kommentare / Feedback</label>
+            <textarea id="comments_${idx}" rows="4" placeholder="Feedback zur Präsentation schreiben..."></textarea>
           </div>
         </div>
       `;
     }
 
-    function renderSheets() {
-      const container = document.getElementById('sheetsContainer');
-      const isPair = currentMode === 'pair';
-      container.className = isPair ? 'sheets-grid two-sheets' : 'sheets-grid';
-
+    function renderStudentSheets(isPair) {
+      const wrapper = document.getElementById('sheetsWrapper');
+      wrapper.className = isPair ? 'sheets-wrapper two-cols' : 'sheets-wrapper';
       const count = isPair ? 2 : 1;
+
       let html = '';
       for (let i = 0; i < count; i++) {
-        html += buildStudentSheetHtml(i, isPair);
+        html += buildStudentBlock(i, isPair);
       }
-      container.innerHTML = html;
+      wrapper.innerHTML = html;
 
       for (let i = 0; i < count; i++) {
-        recalcTotal(i);
+        updateTotal(i);
       }
     }
 
-    function getStudentScores(studentIndex) {
-      const scoresObj = {};
+    function getScores(idx) {
+      const scores = {};
       let sum = 0;
-
-      CRITERIA.forEach((crit, cIdx) => {
-        const selected = document.querySelector(`input[name="s${studentIndex}_crit_${cIdx}"]:checked`);
+      CRITERIA.forEach((label, cIdx) => {
+        const selected = document.querySelector(`input[name="s${idx}_crit_${cIdx}"]:checked`);
         const val = selected ? Number(selected.value) : 0;
-        scoresObj[crit] = val;
+        scores[label] = val;
         sum += val;
       });
-
       const max = CRITERIA.length * 5;
       const pct = Math.round((sum / max) * 100);
-      return { scoresObj, sum, max, pct };
+      return { scores, sum, max, pct };
     }
 
-    function recalcTotal(studentIndex) {
-      const { sum, max, pct } = getStudentScores(studentIndex);
-      const totalBox = document.getElementById(`totalBox_${studentIndex}`);
-      const badge = document.getElementById(`badge_${studentIndex}`);
-      if (totalBox) {
-        totalBox.textContent = `Gesamtpunktzahl: ${sum} / ${max} (${pct}%)`;
-      }
-      if (badge) {
-        badge.textContent = `${sum} / ${max} (${pct}%)`;
-      }
+    function updateTotal(idx) {
+      const { sum, max, pct } = getScores(idx);
+      const text = `${sum} / ${max} (${pct}%)`;
+      const totalEl = document.getElementById(`total_${idx}`);
+      const badgeEl = document.getElementById(`badge_${idx}`);
+      if (totalEl) totalEl.textContent = text;
+      if (badgeEl) badgeEl.textContent = text;
     }
 
-    document.getElementById('evalForm').addEventListener('submit', async function (e) {
+    document.getElementById('presentationForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-
-      const statusBox = document.getElementById('statusBox');
-      const submitBtn = document.getElementById('submitBtn');
-      statusBox.className = 'status-box';
-      statusBox.style.display = 'none';
+      const btn = document.getElementById('submitBtn');
+      const box = document.getElementById('resultBox');
+      const isPair = selectedMode === 'pair';
+      const count = isPair ? 2 : 1;
 
       const datum = document.getElementById('datum').value;
       const instructor = document.getElementById('instructor').value.trim();
-      const isPair = currentMode === 'pair';
-      const count = isPair ? 2 : 1;
 
       const students = [];
       for (let i = 0; i < count; i++) {
-        const studentName = document.getElementById(`name_${i}`).value.trim();
-        const studentEmail = document.getElementById(`email_${i}`).value.trim();
-        const comments = document.getElementById(`comments_${i}`).value;
-        const { scoresObj } = getStudentScores(i);
-
+        const { scores } = getScores(i);
         students.push({
-          studentName,
-          studentEmail,
-          scores: scoresObj,
-          comments
+          studentName: document.getElementById(`name_${i}`).value.trim(),
+          studentEmail: document.getElementById(`email_${i}`).value.trim(),
+          scores,
+          comments: document.getElementById(`comments_${i}`).value.trim()
         });
       }
 
       const payload = isPair
-        ? {
-            mode: 'pair',
-            datum,
-            instructor,
-            students
-          }
+        ? { mode: 'pair', datum, instructor, students }
         : {
             mode: 'single',
             datum,
@@ -570,33 +584,49 @@
             comments: students[0].comments
           };
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'جاري الإرسال...';
+      btn.disabled = true;
+      btn.textContent = 'Wird gesendet...';
+      box.style.display = 'none';
+      box.classList.remove('error');
 
       try {
-        await fetch(WEB_APP_URL, {
+        const res = await fetch(WEB_APP_URL, {
           method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
+        const data = await res.json();
 
-        statusBox.className = 'status-box success';
-        statusBox.style.display = 'block';
-        statusBox.textContent = isPair
-          ? 'تم إرسال التقييمات بنجاح! سيصل كل طالب ملف الـ PDF والفيدباك الخاص به على إيميله المستقل.'
-          : 'تم إرسال التقييم بنجاح! تم إنشاء ملف الـ PDF وإرساله على إيميل الطالب.';
+        if (!data.success) throw new Error(data.error || 'Unbekannter Fehler');
+
+        let linksHtml = '';
+        if (Array.isArray(data.students) && data.students.length > 0) {
+          linksHtml = data.students
+            .filter(st => st.pdfUrl)
+            .map((st, idx) => `<a class="pdf-link" href="${st.pdfUrl}" target="_blank" rel="noopener">PDF – ${st.studentName || `Student ${idx + 1}`}</a>`)
+            .join('');
+        } else if (data.pdfUrl) {
+          linksHtml = `<a class="pdf-link" href="${data.pdfUrl}" target="_blank" rel="noopener">PDF-Bericht öffnen / drucken</a>`;
+        }
+
+        box.innerHTML = `
+          <div><strong>Erfolgreich gespeichert!</strong></div>
+          <div>${data.emailSent ? 'E-Mail mit Feedback und PDF wurde gesendet.' : ''}</div>
+          ${linksHtml}
+        `;
+        box.style.display = 'block';
+        e.target.reset();
+        document.getElementById('datum').valueAsDate = new Date();
+        renderStudentSheets(isPair);
       } catch (err) {
-        statusBox.className = 'status-box error';
-        statusBox.style.display = 'block';
-        statusBox.textContent = 'حدث خطأ أثناء الإرسال: ' + err.message;
+        box.classList.add('error');
+        box.innerHTML = `<strong>Fehler beim Senden:</strong> ${err.message}`;
+        box.style.display = 'block';
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Bewertung absenden & PDF senden';
+        btn.disabled = false;
+        btn.textContent = 'Bewertung senden & PDF erstellen';
       }
     });
-
-    renderSheets();
   </script>
 </body>
 </html>
